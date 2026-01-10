@@ -35,6 +35,7 @@ model Wallet {
   id       String   @id @default(uuid())
   userId   String
   name     String
+  acctno   String
   currency String   @default("NGN")
   status   WalletStatus @default(ACTIVE)
 
