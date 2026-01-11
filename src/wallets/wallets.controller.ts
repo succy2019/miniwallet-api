@@ -9,9 +9,10 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 export class WalletsController {
   constructor(private readonly walletsService: WalletsService) {}
 
-  @Post()
-  create(@Request() req, @Body() createWalletDto: CreateWalletDto) {
-    return this.walletsService.create(req.user.id, createWalletDto);
+  @Post('create')
+  @UseGuards(JwtAuthGuard)
+  async create(@Request() req, @Body() createWalletDto: CreateWalletDto) {
+    return await this.walletsService.create(req.user.id, createWalletDto);
   }
 
   @Get()
@@ -20,8 +21,9 @@ export class WalletsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.walletsService.findOne(+id);
+  @UseGuards(JwtAuthGuard)
+  async findOne(@Param('id') id: string, @Request() req) {
+    return await this.walletsService.findOne(id, req.user.id);
   }
 
   @Patch(':id')

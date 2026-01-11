@@ -117,4 +117,15 @@ export class AuthService {
     const { password, ...userWithoutPassword } = user;
     return userWithoutPassword;
   }
+  async validateUserById(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+    });
+    
+    if (!user) {
+      throw new UnauthorizedException('User not found');
+    }
+    return user;
+}
+
 }

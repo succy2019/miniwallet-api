@@ -32,4 +32,10 @@ export class AuthController {
     // It contains the user data from the validated JWT token
     return this.authService.getProfile(req.user.id);
   }
+
+  @Get('validate') 
+  @UseGuards(JwtAuthGuard)
+  async validateUser(@Request() req) {
+    return this.authService.validateUserById(req.user.id);
+  }
 }
